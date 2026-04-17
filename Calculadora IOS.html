@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+}
+
+.calculadora {
+    width: 320px;
+    background: black;
+}
+
+.display {
+    color: white;
+    text-align: right;
+    padding: 20px;
+}
+
+.operacao {
+    font-size: 20px;
+    color: #888;
+    height: 30px;
+}
+
+.resultado {
+    font-size: 48px;
+    margin-top: 10px;
+}
+
+.botoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 10px;
+}
+
+button {
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Cores estilo iPhone */
+.cinza-claro {
+    background: #a5a5a5;
+    color: black;
+}
+
+.cinza-escuro {
+    background: #333;
+    color: white;
+}
+
+.laranja {
+    background: #ff9500;
+    color: white;
+}
+
+.zero {
+    grid-column: span 2;
+    border-radius: 40px;
+    text-align: left;
+    padding-left: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculadora">
+    <div class="display">
+        <div class="operacao" id="operacao"></div>
+        <div class="resultado" id="resultado">0</div>
+    </div>
+
+    <div class="botoes">
+        <button class="cinza-claro" onclick="limpar()">AC</button>
+        <button class="cinza-claro" onclick="trocarSinal()">+/-</button>
+        <button class="cinza-claro" onclick="porcentagem()">%</button>
+        <button class="laranja" onclick="operador('/')">÷</button>
+
+        <button class="cinza-escuro" onclick="numero(7)">7</button>
+        <button class="cinza-escuro" onclick="numero(8)">8</button>
+        <button class="cinza-escuro" onclick="numero(9)">9</button>
+        <button class="laranja" onclick="operador('*')">×</button>
+
+        <button class="cinza-escuro" onclick="numero(4)">4</button>
+        <button class="cinza-escuro" onclick="numero(5)">5</button>
+        <button class="cinza-escuro" onclick="numero(6)">6</button>
+        <button class="laranja" onclick="operador('-')">−</button>
+
+        <button class="cinza-escuro" onclick="numero(1)">1</button>
+        <button class="cinza-escuro" onclick="numero(2)">2</button>
+        <button class="cinza-escuro" onclick="numero(3)">3</button>
+        <button class="laranja" onclick="operador('+')">+</button>
+
+        <button class="cinza-escuro zero" onclick="numero(0)">0</button>
+        <button class="cinza-escuro" onclick="decimal()">,</button>
+        <button class="laranja" onclick="calcular()">=</button>
+    </div>
+</div>
+
+<script>
+let atual = "0";
+let anterior = "";
+let op = "";
+
+function atualizarDisplay() {
+    document.getElementById("resultado").innerText = atual.replace(".", ",");
+    document.getElementById("operacao").innerText = anterior + " " + op;
+}
+
+function numero(n) {
+    if (atual === "0") atual = "";
+    atual += n;
+    atualizarDisplay();
+}
+
+function decimal() {
+    if (!atual.includes(".")) {
+        atual += ".";
+    }
+    atualizarDisplay();
+}
+
+function limpar() {
+    atual = "0";
+    anterior = "";
+    op = "";
+    atualizarDisplay();
+}
+
+function operador(oper) {
+    if (op !== "") calcular();
+    anterior = atual;
+    atual = "0";
+    op = oper;
+    atualizarDisplay();
+}
+
+function calcular() {
+    let resultado;
+    let a = parseFloat(anterior);
+    let b = parseFloat(atual);
+
+    if (isNaN(a) || isNaN(b)) return;
+
+    switch (op) {
+        case "+": resultado = a + b; break;
+        case "-": resultado = a - b; break;
+        case "*": resultado = a * b; break;
+        case "/": resultado = a / b; break;
+    }
+
+    atual = resultado.toString();
+    op = "";
+    anterior = "";
+    atualizarDisplay();
+}
+
+function porcentagem() {
+    atual = (parseFloat(atual) / 100).toString();
+    atualizarDisplay();
+}
+
+function trocarSinal() {
+    atual = (parseFloat(atual) * -1).toString();
+    atualizarDisplay();
+}
+
+atualizarDisplay();
+</script>
+
+</body>
+</html>
